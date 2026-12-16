@@ -13,11 +13,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Parser support for binary expressions with `+` and `-`, such as `show 1 + 2` and
   `let total = count + 1`. Operators are grouped from left to right.
 - AST node `Expression::Binary` with `BinaryOperator::Add` and `BinaryOperator::Subtract`.
+- Runtime values with two types: `Text` and `Integer` (64-bit signed, from
+  -9223372036854775808 to 9223372036854775807).
+- Integer addition and subtraction: `show 1 + 2` prints `3`, `show 1 - 5` prints `-4`.
+- Text joining with `+`: `show "Hello" + " World"` prints `Hello World`.
+- Runtime errors for mixed types, with no automatic conversion:
+  `Cannot add Text and Integer`, `Cannot add Integer and Text`,
+  `Cannot subtract Text from Text`, `Cannot subtract Text from Integer`.
+- Runtime errors when an integer literal or a result is outside the Integer range.
 
 ### Known limitations
 
-- Binary expressions are parsed but not evaluated yet. Running one stops the program with
-  `Runtime Error: Binary expressions cannot be evaluated yet`.
+- Runtime errors do not report a line or column yet.
+- Negative number literals such as `-5` are not supported. Write `0 - 5` instead.
 
 ## [0.1.0] - 2026-11-19
 

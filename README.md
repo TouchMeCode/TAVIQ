@@ -33,14 +33,17 @@ suitable for production use.
 - `let <name> = <value>` variable declarations
 - Values: string literals in double quotes, and non-negative integer literals
 - Variable lookup by name in `let` and `show`
-- `show <value>` output for strings, integers, and variables
-- Runtime error for undefined variables: `Undefined variable '<name>'`
+- `show <value>` output for strings, integers, variables, and expressions
+- `+` and `-` for integers, and `+` for joining text, evaluated from left to right
+- No automatic type conversion: `"Score: " + 10` is a runtime error
+- Runtime errors for undefined variables, mixed types, and integers outside the 64-bit range
 - Lexer and parser errors that report the line number
 
 ### Not supported yet
 
 - Decimal numbers. `let version = 0.1` is a lexer error; write `"0.1"` as a string instead.
-- Negative numbers, arithmetic, comparison, and string concatenation
+- Negative number literals such as `-5` (write `0 - 5`), `*`, `/`, parentheses, comparison
+- Line and column numbers in runtime errors
 - Comments in `.tvq` source files
 - The keywords `brain`, `function`, and `return`, and the symbols `:`, `(`, `)`, `,`.
   The lexer recognizes them, but the parser does not accept them yet.
