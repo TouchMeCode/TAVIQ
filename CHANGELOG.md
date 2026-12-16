@@ -7,6 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Lexer tokens for `+` and `-`.
+- Parser support for binary expressions with `+` and `-`, such as `show 1 + 2` and
+  `let total = count + 1`. Operators are grouped from left to right.
+- AST node `Expression::Binary` with `BinaryOperator::Add` and `BinaryOperator::Subtract`.
+
+### Known limitations
+
+- Binary expressions are parsed but not evaluated yet. Running one stops the program with
+  `Runtime Error: Binary expressions cannot be evaluated yet`.
+
 ## [0.1.0] - 2026-11-19
 
 First pre-release.

@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::io::Write;
 
-use crate::parser::{Expression, Statement};
+use crate::ast::{Expression, Statement};
 
 pub fn interpret(statements: &[Statement]) -> Result<(), String> {
     let mut output = std::io::stdout();
@@ -42,6 +42,8 @@ fn evaluate(expression: &Expression, variables: &HashMap<String, String>) -> Res
             Some(value) => Ok(value.clone()),
             None => Err(format!("Undefined variable '{}'", name)),
         },
+
+        Expression::Binary { .. } => Err("Binary expressions cannot be evaluated yet".to_string()),
     }
 }
 
@@ -165,6 +167,13 @@ mod tests {
     fn runtime_error_stops_execution() {
         let (result, printed) = run("show \"before\"\nshow unknown\nshow \"after\"");
         assert_eq!(result, Err("Undefined variable 'unknown'".to_string()));
+        assert_eq!(printed, "before\n");
+    }
+
+    #[test]
+    fn binary_expression_is_not_evaluated_yet() {
+        let (result, printed) = run("show \"before\"\nshow 1 + 2\nshow \"after\"");
+        assert_eq!(result, Err("Binary expressions cannot be evaluated yet".to_string()));
         assert_eq!(printed, "before\n");
     }
 }

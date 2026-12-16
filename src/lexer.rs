@@ -17,6 +17,8 @@ pub enum TokenKind {
     LeftParen,
     RightParen,
     Comma,
+    Plus,
+    Minus,
     Newline,
     Eof,
 }
@@ -157,6 +159,28 @@ pub fn lex(source: &str) -> Result<Vec<Token>, String> {
                 column += 1;
             }
 
+            '+' => {
+                tokens.push(Token {
+                    kind: TokenKind::Plus,
+                    line,
+                    column,
+                });
+
+                i += 1;
+                column += 1;
+            }
+
+            '-' => {
+                tokens.push(Token {
+                    kind: TokenKind::Minus,
+                    line,
+                    column,
+                });
+
+                i += 1;
+                column += 1;
+            }
+
             c if c.is_ascii_alphabetic() || c == '_' => {
 
                 let start = i;
@@ -230,4 +254,54 @@ pub fn lex(source: &str) -> Result<Vec<Token>, String> {
     });
 
     Ok(tokens)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{lex, TokenKind};
+
+    fn kinds(source: &str) -> Vec<TokenKind> {
+        let tokens = lex(source).expect("lexer should succeed");
+        let mut result = Vec::new();
+        for token in tokens {
+            result.push(token.kind);
+        }
+        result
+    }
+
+    #[test]
+    fn lexes_plus_and_minus() {
+        assert_eq!(
+            kinds("1 + 2 - 3"),
+            vec![
+                TokenKind::Number("1".to_string()),
+                TokenKind::Plus,
+                TokenKind::Number("2".to_string()),
+                TokenKind::Minus,
+                TokenKind::Number("3".to_string()),
+                TokenKind::Eof,
+            ]
+        );
+    }
+
+    #[test]
+    fn lexes_operators_without_spaces() {
+        assert_eq!(
+            kinds("10+20"),
+            vec![
+                TokenKind::Number("10".to_string()),
+                TokenKind::Plus,
+                TokenKind::Number("20".to_string()),
+                TokenKind::Eof,
+            ]
+        );
+    }
+
+    #[test]
+    fn multiplication_is_not_supported_yet() {
+        assert_eq!(
+            lex("show 2 * 3"),
+            Err("Unexpected character '*' at line 1, column 8".to_string())
+        );
+    }
 }
